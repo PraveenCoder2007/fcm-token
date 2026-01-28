@@ -1,0 +1,21 @@
+[Unit]
+Description=FCM Notification API Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/fcm-notification-api
+ExecStart=/usr/bin/node /root/fcm-notification-api/src/server.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fcm-notification
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=PORT=3001
+
+[Install]
+WantedBy=multi-user.target
